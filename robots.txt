@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://houzy.dakidarts.com/sitemap.xml
