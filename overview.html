@@ -53,55 +53,43 @@
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Start here</span></div>
       <h1>Overview</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#quick-start">Quick start</a><a class="" href="#what-is-inside">What is inside</a><a class="" href="#structure">Structure</a><a class="" href="#editing-pages">Editing pages</a><a class="" href="#customizing">Customizing</a><a class="" href="#notes">Notes</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#what-s-inside">What's inside</a><a class="" href="#quickstart">Quickstart</a><a class="" href="#verify">Verify</a></nav>
 
-<p>A multi-vendor real estate marketplace front end: property listings for sale and rent, projects, services, a home-goods market, a journal, vendor profiles, saved homes, comparison, an account area and a vendor dashboard.</p>
-<p>Static HTML, CSS and vanilla JavaScript. No framework, no runtime dependencies, all fonts and images local.</p>
-<h2 id="quick-start">Quick start</h2>
-<p>Open <code>index.html</code> in a browser. That is the whole setup.</p>
-<p>The interface needs JavaScript for the menu, theme, language, filters and saved homes; the pages still read without it.</p>
-<h2 id="what-is-inside">What is inside</h2>
+<p>A sellable, multi-vendor real-estate marketplace built on Django 5.2 - and a complete Django backend for the Houzy HTML template in this repository.</p>
+<p>Buyers rebrand everything (name, logo, colours, fonts, contacts, socials, currency, map, mortgage defaults) from <strong>Space &gt; Settings</strong> without touching code. Every public page is editable in the <strong>Content Studio</strong>, a three-pane WYSIWYG editor (sections left, device preview centre, inspector right) with 80 reusable sections, drafts, revisions and per-language content.</p>
+<h2 id="what-s-inside">What's inside</h2>
 <ul>
-<li><strong>36 pages</strong> across the marketplace, editorial, vendor, account and dashboard flows</li>
-<li><strong>63 blocks</strong> in <code>blocks/</code> for page sections</li>
-<li><strong>43 widgets</strong> in <code>widgets/</code> for smaller reusable pieces</li>
-<li>Light and dark themes, driven by tokens</li>
-<li>LTR and RTL, with English, Arabic, French and Spanish interface strings</li>
-<li>A local icon set, local fonts, and a logo and favicon</li>
-<li>36 sample pages with illustrative listings, vendors and prices</li>
+<li><strong>Marketplace</strong>: properties for sale/rent with moderation, vendors/agents,</li>
+<p>neighborhoods, floor plans, enquiries, tour bookings, saved homes, comparison, vendor self-service listings.</p>
+<li><strong>Collections</strong>: new-development projects (units, progress), home</li>
+<p>services, a home-goods Market with checkout, journal with comments.</p>
+<li><strong>Commerce</strong>: Stripe, PayPal, Flutterwave v4 and Paystack checkout with</li>
+<p>signed webhooks, coupons, downloads/licenses, refunds, invoices.</p>
+<li><strong>Audience</strong>: newsletter lists/double opt-in/segments/campaigns, Email</li>
+<p>Studio + SMTP/API providers, banners, notifications.</p>
+<li><strong>Platform</strong>: accounts with Google/GitHub/LinkedIn/Apple sign-in, MFA and</li>
+<p>passkeys; support tickets/inbox; media library (local or S3/CloudFront); first-party analytics; inverted-index search; audit + health.</p>
+<li><strong>Languages</strong>: en/fr/es/de/pt/ar (RTL) with hand-written catalogues.</li>
+<li><strong>Editions</strong>: dakidarts (LicenseHub enforced), codester (no runtime lock),</li>
+<p>demo (read-only). Live demo: https://demo-houzy.dakidarts.com - manual: https://houzy.dakidarts.com</p>
 </ul>
-<h2 id="structure">Structure</h2>
-<pre><code class="language-">index.html ...         final pages
-assets/css/            fonts, design system, block and widget styles, RTL
-assets/js/             i18n dictionaries and all behaviours
-assets/img/            brand, photography and credits
-assets/fonts/          self-hosted woff2 files
-partials/              document shell, header, menu, search, footer, compare, icons
-blocks/                page sections for the CMS
-widgets/               small reusable pieces for the CMS
-tools/                 optional static composer and page definitions
-AGENTS.md              design and contribution guidelines
-CREDITS.md             font, photography and icon credits</code></pre>
-<h2 id="editing-pages">Editing pages</h2>
-<p>The HTML files in the root are the finished pages. Edit them directly, or edit the blocks and rebuild:</p>
-<pre><code class="language-bash">node tools/build.mjs</code></pre>
-<p>Page sources live in <code>tools/pages/*.mjs</code>. Each one lists block includes with token values. Blocks and widgets also work on their own: every file is a standalone fragment with a metadata comment and <code>{{token|default}}</code> slots, ready for the future Django CMS and WYSIWYG editor.</p>
-<h2 id="customizing">Customizing</h2>
-<ul>
-<li><strong>Brand color and theme:</strong> the tokens at the top of <code>assets/css/houzy.css</code>.</li>
-<li><strong>Type:</strong> font files in <code>assets/fonts</code>, <code>@font-face</code> rules in <code>fonts.css</code>.</li>
-<li><strong>Language:</strong> add strings to <code>assets/js/i18n.js</code>; Arabic switches the page to RTL.</li>
-<li><strong>Content:</strong> each listing, vendor and price is sample data. Replace it before going live.</li>
-<li><strong>Forms:</strong> demo forms show a confirmation and do not send data. Connect them to your backend.</li>
-<li><strong>Saved homes and comparison:</strong> stored in the browser's local storage for this template.</li>
-</ul>
-<h2 id="notes">Notes</h2>
-<ul>
-<li>Photography is free stock imagery. See <code>CREDITS.md</code> and</li>
-<p><code>assets/img/stock/credits.json</code>.</p>
-<li>Listings, agencies, addresses and prices are illustrative, not real offers.</li>
-<li>Design and contribution guidelines are in <code>AGENTS.md</code>.</li>
-</ul>
+<h2 id="quickstart">Quickstart</h2>
+<pre><code class="language-bash">python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py seed_houzy
+python manage.py runserver 8046   # http://127.0.0.1:8046/</code></pre>
+<p>Demo accounts (change after first sign-in):</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead><tbody><tr><td>Owner</td><td><code>owner@houzy.com</code></td><td><code>houzy-owner</code></td></tr><tr><td>Editor</td><td><code>editor@houzy.com</code></td><td><code>houzy-editor</code></td></tr><tr><td>Customer</td><td><code>client@example.com</code></td><td><code>houzy-client</code></td></tr></tbody></table></div>
+<p>Staff console: <code>/space/</code> · Content Studio: Space &gt; Pages &gt; Open in Studio · Account area: <code>/account/</code></p>
+<h2 id="verify">Verify</h2>
+<pre><code class="language-bash">.venv/bin/python manage.py check
+.venv/bin/python manage.py makemigrations --check --dry-run
+.venv/bin/python manage.py test apps    # 185 tests
+python scripts/build_distribution.py --edition all
+python scripts/build_documentation.py   # buyer manual -&gt; documentations/</code></pre>
+<p>Internal docs live in <code>docs/</code>; contributor/agent rules in <code>AGENTS.md</code>. The static prototype (<code>*.html</code>, <code>blocks/</code>, <code>widgets/</code>, <code>tools/</code>) remains the visual source of truth and seed source - build it with <code>node tools/build.mjs</code>.</p>
       <nav class="docs-pager"><a class="next" href="getting-started.html"><span>Next</span>Getting started</a></nav>
     </article>
   </main>
