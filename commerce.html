@@ -50,7 +50,7 @@
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
       <h1>Market &amp; payments</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#refunds-and-fulfilment">Refunds and fulfilment</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#product-wishlist">Product wishlist</a><a class="" href="#refunds-and-fulfilment">Refunds and fulfilment</a></nav>
 
 <p>The Market sells <code>content.Product</code> rows (physical goods by default in Houzy; downloadable files supported) through <code>apps/commerce</code>:</p>
 <ul>
@@ -64,6 +64,18 @@
 <p><code>max_uses</code>; payment converts the reservation without double counting, cancellation/failure/provider-start errors release it, and a 24h stale sweep in <code>run_scheduled</code> returns unused holds. Legacy orders without a reservation still count exactly once at payment. Free/fully-discounted orders settle manually and fulfil immediately. No oversubscription.</p>
 <li><strong>Webhooks</strong> at <code>/api/commerce/webhooks/&lt;provider&gt;/</code> verify signatures</li>
 <p>(Stripe HMAC with timestamp tolerance, Flutterwave hash, PayPal verification API, Paystack HMAC), bind amount/currency/order/payment references strictly, are idempotent by provider event id, and are inspectable/replayable in Space &gt; Webhooks. Every callback writes a WebhookEvent row with signature validity and processing outcome.</p>
+</ul>
+<h2 id="product-wishlist">Product wishlist</h2>
+<p>Signed-in customers can save Market products server-side:</p>
+<ul>
+<li><code>WishlistItem(user, product)</code> has a unique <code>(user, product)</code> constraint</li>
+<p>and cascades on product/user deletion.</p>
+<li><code>POST /wishlist/toggle/&lt;product-uuid&gt;/</code> (login required, CSRF protected)</li>
+<p>toggles the row through <code>commerce.services.toggle_wishlist</code>, ignores unpublished products, validates <code>next</code> as a local path, and returns JSON when called with <code>X-Requested-With: XMLHttpRequest</code> or <code>Accept: application/json</code>.</p>
+<li>Every add/remove records a <code>wishlist_added</code> / <code>wishlist_removed</code></li>
+<p>analytics event. Product summaries and cards render a real POST button with <code>aria-pressed</code> for signed-in customers; guests keep the browser-local save fallback (<code>data-save</code>).</p>
+<li><code>/account/wishlist/</code> lists saved products with remove actions; the account</li>
+<p>navigation/home show the count, and the privacy export includes wishlist rows.</p>
 </ul>
 <h2 id="refunds-and-fulfilment">Refunds and fulfilment</h2>
 <p>Console refund actions call the provider refund APIs and move order + payment states together, with audit entries; refunds are bounded against succeeded payments and cumulative refund headroom, and a full refund revokes downloads/licenses. Digital downloads use expiring tokens with per-order limits (<code>/downloads/&lt;token&gt;/</code>) and are blocked after refund/cancellation; purchased files are never served from public media paths.</p>
