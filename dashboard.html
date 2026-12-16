@@ -50,7 +50,7 @@
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build</span></div>
       <h1>Dashboard &amp; design system</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#rules-every-surface-follows">Rules every surface follows</a><a class="" href="#areas">Areas</a><a class="" href="#settings-tabs">Settings tabs</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#rules-every-surface-follows">Rules every surface follows</a><a class="" href="#areas">Areas</a><a class="" href="#settings-tabs">Settings tabs</a><a class="" href="#media-library">Media library</a></nav>
 
 <p>Staff surfaces under <code>/space/</code> and the Studio under <code>/space/editor/</code> require <code>user.has_dashboard_access</code> (owner/admin/staff/editor roles; editors are blocked from commerce, settings, users, audit and health paths). There is no Django admin UI anywhere: every surface uses the shared dashboard framework vendored from <code>~/Django/webapps/_dashboard-ui</code> (Bootstrap 5 + Bootstrap Icons) under <code>static/dashboard/</code>, re-skinned by theme tokens (<code>--dash-accent</code>/<code>--dash-accent-dark</code> come from ThemeSettings).</p>
 <h2 id="rules-every-surface-follows">Rules every surface follows</h2>
@@ -61,14 +61,18 @@
 <p>image-bearing rows or a Bootstrap icon otherwise, with status chips, search, filters and bulk actions where the model supports them (<code>apps/dashboard/resources.py</code> ResourceSpecs drive the generic lists).</p>
 <li><strong>No dots</strong>: no status dots, pulsing dots or dot separators. Status is an</li>
 <p>icon plus a labelled chip.</p>
+<li>The sidebar uses the dynamic brand mark (Houzy mark or uploaded logo) and</li>
+<p>consumes theme tokens (<code>--dash-sidebar</code>, <code>--dash-accent</code> and their dark peers) so rebranding the theme updates the whole console.</p>
 <li>Light and dark are peers on every surface; check both.</li>
 <li>Every action is real: forms POST with CSRF and server validation, or call</li>
 <p>documented JSON endpoints in the Studio API (<code>/api/cms/</code>).</p>
 </ul>
 <h2 id="areas">Areas</h2>
-<p>Overview (KPIs incl. live properties, new enquiries, tours; marketplace strip; chart), Analytics (first-party traffic, lead events, CSV export), Marketplace (Properties, Vendors, Neighborhoods, Enquiries, Tours, Vendor reviews), Content (Pages/Studio, Projects, Blog, Comments, Market products, Services, Media, Taxonomy, Menus, Redirects), Commerce (Orders, Payments, Coupons, Reviews, Customers, Webhooks), Services workspace (inquiries, engagements), Audience (Subscribers, Lists, Segments, Campaigns, Email templates/providers - the Email Studio), Marketing (Banners, Notifications), Support (Inbox, Tickets, Canned responses), System (Users &amp; roles, Settings with tabs, License, Audit log, Health).</p>
+<p>Overview (KPIs incl. live properties, new enquiries, tours; marketplace strip; chart), Tasks (team follow-ups with assignees, due dates, priorities, overdue counts and complete actions), Invitations (owner/admin staff invitations with resend/revoke and a public accept-and-set-password page), saved console views on resource and studio lists, Analytics (first-party traffic, lead events, CSV export), Marketplace (Properties, Vendors, Neighborhoods, Enquiries, Tours, Vendor reviews), Content (Pages/Studio, Projects, Blog, Comments, Market products, Services, Media, Taxonomy, Menus, Redirects), Commerce (Orders, Payments, Coupons, Reviews, Customers, Webhooks), Services workspace (inquiries, engagements), Audience (Subscribers, Lists, Segments, Campaigns, Email templates/providers - the Email Studio), Marketing (Banners, Notifications), Support (Inbox, Tickets, Canned responses), System (Users &amp; roles, Settings with tabs, License, Audit log, Health).</p>
 <h2 id="settings-tabs">Settings tabs</h2>
-<p>Identity, Theme &amp; type, Languages, SEO &amp; analytics, Commerce, Social links, Features, Payments (per-provider credentials + connection test), Sign-in providers (Google/GitHub/LinkedIn/Apple client setup), Storage &amp; CDN (read-only effective S3/CloudFront status), Distribution (edition, demo, license state).</p>
+<p>Identity, Theme &amp; type, Languages, SEO &amp; analytics, Commerce, Social links, Features, Payments (per-provider credentials + connection test), Sign-in providers (Google/GitHub/LinkedIn/Apple client setup), Storage &amp; CDN (read-only effective S3/CloudFront status plus synced/unsynced asset counts), Distribution (edition, demo, license state).</p>
+<h2 id="media-library">Media library</h2>
+<p>The library supports drag-and-drop multi-file uploads with progress/retry, folders, search/kind/folder/sort, duplicates and unused filters, bulk trash/restore/purge/move/sync, and a right-side telemetry drawer with lightbox/variant preview, edit details (alt, caption, credit, tags, folder, focal point, visibility), replace, regenerate sizes, download, copy URL/CDN URL, sync to CDN and audited actions. Local public media is served through an access-controlled route (<code>/media/public/...</code>) so private or trashed library assets stay staff-only; when S3/CloudFront is configured, assets and variants are served from the CDN and local files can be synced with <code>manage.py sync_media_to_cdn --unsynced</code> (or the dashboard actions).</p>
       <nav class="docs-pager"><a class="prev" href="content-studio.html"><span>Previous</span>Content Studio</a><a class="next" href="commerce.html"><span>Next</span>Market & payments</a></nav>
     </article>
   </main>

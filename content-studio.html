@@ -58,7 +58,9 @@
 <li>The Studio (<code>/space/editor/&lt;page-uuid&gt;/</code>, also <code>/studio/</code> redirects) is</li>
 <p>three-pane: left rail sections/library (add, drag or keyboard reorder, hide, duplicate, delete, presets), centre desktop/tablet/mobile preview iframe, right rail schema-driven inspector with per-language editing, topbar with device switch, undo/redo, save state, history, page settings, preview and publish. Page-level locking prevents simultaneous edits.</p>
 <li>Editing writes a <strong>draft snapshot</strong> (<code>Page.draft_snapshot</code> with optimistic</li>
-<p>versioning). Publishing validates the whole document, syncs blocks atomically, clears the draft and writes a <code>PageRevision</code>. History restore is a draft until published.</p>
+<p>versioning). Publishing validates the whole document, syncs blocks atomically, clears the draft and writes a <code>PageRevision</code>. History restore is a draft until published. Pages can be scheduled for a future publish (public querysets hide them until due); page JSON and individual sections can be exported/imported through the Studio; layers have search/filter, keyboard reorder (Alt+arrows) and preview zoom Fit/100%; rich-text fields have a visual/source toggle; JSON/object fields use a validated mono editor.</p>
+<li><strong>SEO end-to-end</strong>: page settings expose SEO title/description/keywords,</li>
+<p>canonical URL, Open Graph image (media picker), robots noindex, sitemap inclusion and visibility, including per-language overrides. Values are validated in the draft, applied on publish and rendered into the public head (title, description, keywords, canonical, OG/Twitter tags, robots), structured data and sitemap; noindex or sitemap-off pages are excluded.</p>
 <li>Preview tokens (<code>/preview/&lt;token&gt;/</code>) render drafts with signed,</li>
 <p>expiring links for reviewers.</p>
 <li>Data-bound blocks (property grids, blog, projects, services, products,</li>
