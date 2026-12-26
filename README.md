@@ -6,7 +6,7 @@
 
 <p align="center"><strong>The product tour, buyer manual and operator guide for the Houzy multi-vendor real-estate platform.</strong></p>
 
-<p align="center"><img src="assets/badges/django.svg" alt="Django 5.2"> <img src="assets/badges/python.svg" alt="Python 3.12+"> <img src="assets/badges/tests.svg" alt="Tests 783"> <img src="assets/badges/locales.svg" alt="Locales 6 + RTL"> <img src="assets/badges/editions.svg" alt="Editions 3"></p>
+<p align="center"><img src="assets/badges/django.svg" alt="Django 5.2"> <img src="assets/badges/python.svg" alt="Python 3.12+"> <img src="assets/badges/tests.svg" alt="Tests 784"> <img src="assets/badges/locales.svg" alt="Locales 6 + RTL"> <img src="assets/badges/editions.svg" alt="Editions 3"></p>
 
 <p align="center">
   <a href="https://demo-houzy.dakidarts.com">Live demo</a> |
