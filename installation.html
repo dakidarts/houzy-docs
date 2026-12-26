@@ -37,20 +37,20 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html" class="active">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Market & payments</a><a href="listings.html">Listings & marketplace</a><a href="services.html">Home services</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html" class="active">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Market & payments</a><a href="listings.html">Listings & marketplace</a><a href="services.html">Home services</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>HOUZY 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>HOUZY 1.0.0</span><span>codester edition</span><span>26 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Start here</span></div>
       <h1>Installation</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#requirements">Requirements</a><a class="" href="#local-setup">Local setup</a><a class="" href="#seed-options">Seed options</a><a class="" href="#verify-the-install">Verify the install</a><a class="" href="#troubleshooting">Troubleshooting</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#requirements">Requirements</a><a class="" href="#local-setup">Local setup</a><a class="" href="#seed-options">Seed options</a><a class="" href="#verify-the-install">Verify the install</a><a class="" href="#troubleshooting">Troubleshooting</a><a class="" href="#demo-access-chooser">Demo access chooser</a></nav>
 
 <h2 id="requirements">Requirements</h2>
 <ul>
@@ -59,7 +59,7 @@
 <p><code>requirements.txt</code>, enabled by setting <code>POSTGRES_DB</code>)</p>
 <li>Chrome or Chromium only for the docs screenshot script (optional)</li>
 </ul>
-<p>Dependencies are pinned in <code>requirements.txt</code> (Django 5.2, django-allauth, Pillow, whitenoise, cryptography for LicenseHub verification and field encryption, requests for provider APIs, qrcode/fido2 for MFA/passkeys, django-storages+boto3 for optional S3 media, gunicorn for production).</p>
+<p>Dependencies are pinned in <code>requirements.txt</code> (Django 5.2, django-allauth, Pillow, whitenoise, cryptography for field encryption, requests for provider APIs, qrcode/fido2 for MFA/passkeys, django-storages+boto3 for optional S3 media, gunicorn for production).</p>
 <h2 id="local-setup">Local setup</h2>
 <pre><code class="language-bash">python3 -m venv .venv
 . .venv/bin/activate
@@ -89,10 +89,22 @@ curl -fsS http://127.0.0.1:8046/health/ready/</code></pre>
 <p>Space &gt; Media. Cards fall back to bundled stock art, never broken images.</p>
 <li><strong>Static files unstyled in production</strong> - <code>collectstatic</code>, then serve</li>
 <p><code>staticfiles/</code> from Nginx (see <code>deploy/nginx.conf</code>) or set <code>DJANGO_DEBUG=0</code> with WhiteNoise handling.</p>
-<li><strong>License lock (402 on writes)</strong> - the Dakidarts edition needs activation in</li>
-<p>Space &gt; License. Reads stay open. See <a href="LICENSING.md">Licensing</a>.</p>
 <li><strong>Demo writes refused</strong> - correct in demo mode (<code>HOUZY_ENV=demo</code>); use a</li>
 <p>development install to edit.</p>
+</ul>
+<h2 id="demo-access-chooser">Demo access chooser</h2>
+<p>In demo mode the login page shows a <strong>Demo access</strong> card above the sign-in form. Each account has a <strong>Use</strong> button that fills the form's login/username/email and password fields (visitor then presses Sign in). The card is rendered only when demo mode is active and is intentionally absent from production / Dakidarts editions.</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Login</th><th>Password</th><th>Detail</th></tr></thead><tbody><tr><td>Owner</td><td><code>owner@houzy.com</code></td><td><code>DEMO_ACCOUNT_PASSWORD</code></td><td>Settings, team, listings and every module</td></tr><tr><td>Content editor</td><td><code>editor@houzy.com</code></td><td><code>houzy-editor</code></td><td>Listings, pages, media and journal</td></tr><tr><td>Customer</td><td><code>client@example.com</code></td><td><code>houzy-client</code></td><td>Saved homes, enquiries and viewings</td></tr></tbody></table></div>
+<p>Listed accounts use different role passwords; each row displays its own password and the <strong>Use</strong> button fills it.</p>
+<p>Implementation:</p>
+<ul>
+<li><code>apps/core/demo_access.py</code> — account list, password lookup and demo-mode gate (<code>demo_access_context</code>).</li>
+<li><code>apps.core.demo_access.demo_access_context</code> — registered in the template context processors.</li>
+<li><code>templates/partials/demo_access.html</code> — card markup, included by the login template.</li>
+<li><code>static/demo-access.css</code> / <code>static/demo-access.js</code> — styling and form-fill behaviour.</li>
+<li>Demo-mode flag: <code>bool(getattr(settings, 'DEMO_MODE', False)) or getattr(settings, 'EDITION', '') == 'demo'</code>.</li>
+<li>Verify locally with <code>scripts/local_validate.py</code> then <code>scripts/verify_demo_access.py</code> in the <code>dakidarts-infra</code> deployment repository</li>
+<p>(GETs the login page, checks every account/password is rendered, and POSTs each login).</p>
 </ul>
       <nav class="docs-pager"><a class="prev" href="getting-started.html"><span>Previous</span>Getting started</a><a class="next" href="configuration.html"><span>Next</span>Configuration</a></nav>
     </article>
@@ -106,7 +118,7 @@ curl -fsS http://127.0.0.1:8046/health/ready/</code></pre>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/houzy" target="_blank" rel="noopener">Buy HOUZY</a><a href="https://houzy.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 HOUZY. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">demo-houzy.dakidarts.com</a></span></div>
 </footer>

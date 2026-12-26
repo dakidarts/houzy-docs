@@ -37,20 +37,20 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html" class="active">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Market & payments</a><a href="listings.html">Listings & marketplace</a><a href="services.html">Home services</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html" class="active">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Market & payments</a><a href="listings.html">Listings & marketplace</a><a href="services.html">Home services</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>HOUZY 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>HOUZY 1.0.0</span><span>codester edition</span><span>26 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
       <div class="docs-breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Start here</span></div>
       <h1>Overview</h1>
-<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#what-s-inside">What's inside</a><a class="" href="#quickstart">Quickstart</a><a class="" href="#verify">Verify</a></nav>
+<nav class="docs-toc" aria-label="On this page"><div class="docs-toc-title">On this page</div><a class="" href="#what-s-inside">What's inside</a><a class="" href="#quickstart">Quickstart</a><a class="" href="#verify">Verify</a><a class="" href="#demo-access-chooser">Demo access chooser</a></nav>
 
 <p>A sellable, multi-vendor real-estate marketplace built on Django 5.2 - and a complete Django backend for the Houzy HTML template in this repository.</p>
 <p>Buyers rebrand everything (name, logo, colours, fonts, contacts, socials, currency, map, mortgage defaults) from <strong>Space &gt; Settings</strong> without touching code. Every public page is editable in the <strong>Content Studio</strong>, a three-pane WYSIWYG editor (sections left, device preview centre, inspector right) with 80 reusable sections, drafts, revisions and per-language content.</p>
@@ -61,14 +61,14 @@
 <li><strong>Collections</strong>: new-development projects (units, progress), home</li>
 <p>services, a home-goods Market with checkout, journal with comments.</p>
 <li><strong>Commerce</strong>: Stripe, PayPal, Flutterwave v4 and Paystack checkout with</li>
-<p>signed webhooks, coupons, downloads/licenses, refunds, invoices.</p>
+<p>signed webhooks, coupons, downloads, staff-managed product licenses, refunds, invoices.</p>
 <li><strong>Audience</strong>: newsletter lists/double opt-in/segments/campaigns, Email</li>
 <p>Studio + SMTP/API providers, banners, notifications.</p>
 <li><strong>Platform</strong>: accounts with Google/GitHub/LinkedIn/Apple sign-in, code email</li>
 <p>verification, MFA (TOTP, recovery codes) and branded passkey sign-in and sign-up; support tickets/inbox; media library (local or S3/CloudFront); first-party analytics; inverted-index search; audit + health.</p>
 <li><strong>Languages</strong>: en/fr/es/de/pt/ar (RTL) with hand-written catalogues.</li>
-<li><strong>Editions</strong>: dakidarts (LicenseHub enforced), codester (no runtime lock),</li>
-<p>demo (read-only). Live demo: https://demo-houzy.dakidarts.com - manual: https://houzy.dakidarts.com</p>
+<li><strong>Codester edition</strong>: the complete application, ready to install and deploy.</li>
+<p>Live demo: https://demo-houzy.dakidarts.com - manual: https://houzy.dakidarts.com</p>
 </ul>
 <h2 id="quickstart">Quickstart</h2>
 <pre><code class="language-bash">python3 -m venv .venv &amp;&amp; . .venv/bin/activate
@@ -87,6 +87,20 @@ python manage.py runserver 8046   # http://127.0.0.1:8046/</code></pre>
 python scripts/build_distribution.py --edition all
 python scripts/build_documentation.py   # buyer manual -&gt; documentations/</code></pre>
 <p>Internal docs live in <code>docs/</code>; contributor/agent rules in <code>AGENTS.md</code>. The static prototype (<code>*.html</code>, <code>blocks/</code>, <code>widgets/</code>, <code>tools/</code>) remains the visual source of truth and seed source - build it with <code>node tools/build.mjs</code>.</p>
+<h2 id="demo-access-chooser">Demo access chooser</h2>
+<p>In demo mode the login page shows a <strong>Demo access</strong> card above the sign-in form. Each account has a <strong>Use</strong> button that fills the form's login/username/email and password fields (visitor then presses Sign in). The card is rendered only when demo mode is active and is intentionally absent from production / Dakidarts editions.</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Login</th><th>Password</th><th>Detail</th></tr></thead><tbody><tr><td>Owner</td><td><code>owner@houzy.com</code></td><td><code>DEMO_ACCOUNT_PASSWORD</code></td><td>Settings, team, listings and every module</td></tr><tr><td>Content editor</td><td><code>editor@houzy.com</code></td><td><code>houzy-editor</code></td><td>Listings, pages, media and journal</td></tr><tr><td>Customer</td><td><code>client@example.com</code></td><td><code>houzy-client</code></td><td>Saved homes, enquiries and viewings</td></tr></tbody></table></div>
+<p>Listed accounts use different role passwords; each row displays its own password and the <strong>Use</strong> button fills it.</p>
+<p>Implementation:</p>
+<ul>
+<li><code>apps/core/demo_access.py</code> — account list, password lookup and demo-mode gate (<code>demo_access_context</code>).</li>
+<li><code>apps.core.demo_access.demo_access_context</code> — registered in the template context processors.</li>
+<li><code>templates/partials/demo_access.html</code> — card markup, included by the login template.</li>
+<li><code>static/demo-access.css</code> / <code>static/demo-access.js</code> — styling and form-fill behaviour.</li>
+<li>Demo-mode flag: <code>bool(getattr(settings, 'DEMO_MODE', False)) or getattr(settings, 'EDITION', '') == 'demo'</code>.</li>
+<li>Verify locally with <code>scripts/local_validate.py</code> then <code>scripts/verify_demo_access.py</code> in the <code>dakidarts-infra</code> deployment repository</li>
+<p>(GETs the login page, checks every account/password is rendered, and POSTs each login).</p>
+</ul>
       <nav class="docs-pager"><a class="next" href="getting-started.html"><span>Next</span>Getting started</a></nav>
     </article>
   </main>
@@ -99,7 +113,7 @@ python scripts/build_documentation.py   # buyer manual -&gt; documentations/</co
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/houzy" target="_blank" rel="noopener">Buy HOUZY</a><a href="https://houzy.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 HOUZY. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">demo-houzy.dakidarts.com</a></span></div>
 </footer>

@@ -37,14 +37,14 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html" class="active">Market & payments</a><a href="listings.html">Listings & marketplace</a><a href="services.html">Home services</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html" class="active">Market & payments</a><a href="listings.html">Listings & marketplace</a><a href="services.html">Home services</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>HOUZY 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>HOUZY 1.0.0</span><span>codester edition</span><span>26 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
@@ -56,8 +56,10 @@
 <ul>
 <li><strong>Order / OrderItem / Payment / Coupon / ProductReview / WebhookEvent</strong></li>
 <p>models with UUID console URLs, order numbers, totals recalculation, coupon rules (percent/fixed, product/currency/minimum/max-uses restrictions, single redemption counting) and review moderation that recomputes product ratings.</p>
-<li><strong>Checkout</strong> at <code>/checkout/&lt;product-uuid&gt;/</code> (email, license option for</li>
-<p>digital goods, coupon). The buy row on product pages links here. Fulfilment issues digital downloads + product licenses when the product is downloadable, marks physical orders fulfilled, sends the receipt email with invoice/download links, notifies staff and records analytics. Staff can mark paid, fulfil, refund (provider refunds where supported) and export orders from Space.</p>
+<li><strong>Checkout</strong> at <code>/checkout/&lt;product-uuid&gt;/</code> (email, shipping for physical</li>
+<p>goods, coupon). The buy row on product pages links here. Fulfilment issues digital downloads, records product license rows for staff review, marks physical orders fulfilled, sends the receipt email with invoice/download links, notifies staff and records analytics. Staff can mark paid, fulfil, refund (provider refunds where supported) and export orders from Space.</p>
+<li><strong>Licenses are staff-only.</strong> Product license keys, activation seats and</li>
+<p>expiry are reviewed in Space &gt; Commerce &gt; Licenses and on the order detail. Customers have no license screens or links in the account area; checkout, order confirmations and account pages do not expose license controls.</p>
 <li><strong>Providers</strong> (<code>apps/commerce/providers.py</code>): Stripe Checkout, PayPal</li>
 <p>Orders v2, Flutterwave v4 hosted checkout (OAuth client-credentials) and Paystack, plus manual payment from the console. Credentials come from <code>PaymentProviderConfig</code> rows (encrypted, Space &gt; Settings &gt; Payments, with a connection test per provider) falling back to env vars. A provider only appears at checkout when configured and enabled.</p>
 <li><strong>Coupons</strong>: checkout reserves a coupon slot atomically against</li>
@@ -91,7 +93,7 @@
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/houzy" target="_blank" rel="noopener">Buy HOUZY</a><a href="https://houzy.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 HOUZY. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">demo-houzy.dakidarts.com</a></span></div>
 </footer>

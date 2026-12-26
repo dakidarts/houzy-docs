@@ -37,14 +37,14 @@
 </header>
 <div class="docs-shell">
   <aside class="docs-side">
-  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Market & payments</a><a href="listings.html">Listings & marketplace</a><a href="services.html">Home services</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html" class="active">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
+  <div class="docs-side-group"><div class="docs-side-title">Start here</div><a href="overview.html">Overview</a><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="docs-side-group"><div class="docs-side-title">Build</div><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="dashboard.html">Dashboard & design system</a><a href="commerce.html">Market & payments</a><a href="listings.html">Listings & marketplace</a><a href="services.html">Home services</a><a href="newsletter.html">Newsletter & email</a><a href="search.html">Search</a><a href="i18n.html">Languages & RTL</a></div><div class="docs-side-group"><div class="docs-side-title">Ship</div><a href="deployment.html">Deployment</a><a href="distribution.html" class="active">Distribution</a><a href="testing.html">Testing</a></div><div class="docs-side-group"><div class="docs-side-title">Reference</div><a href="architecture.html">Architecture</a><a href="roadmap.html">Roadmap</a></div>
   <div class="docs-side-card">
     <span class="docs-side-kicker">Live product</span>
     <strong>Walk the whole studio.</strong>
     <p>Open the read-only demo with seeded pages, work, shop, orders and email surfaces.</p>
     <a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="docs-side-meta"><span>HOUZY 1.0.0</span><span>dakidarts edition</span><span>16 Dec 2026</span></div>
+  <div class="docs-side-meta"><span>HOUZY 1.0.0</span><span>codester edition</span><span>26 Dec 2026</span></div>
 </aside>
   <main class="docs-main">
     <article class="docs-article">
@@ -52,14 +52,14 @@
       <h1>Distribution</h1>
 
 
-<p>Three archives from one source tree, built by <code>scripts/build_distribution.py --edition all --version 1.0.0</code> into <code>dist/</code>:</p>
-<div class="table-wrap"><table><thead><tr><th>Edition</th><th>Licensing</th><th>Audience</th></tr></thead><tbody><tr><td><code>dakidarts</code></td><td>LicenseHub enforced in code, always</td><td>dakidarts.com buyers</td></tr><tr><td><code>codester</code></td><td>No Dakidarts runtime lock; Codester licence applies</td><td>Codester marketplace</td></tr><tr><td><code>demo</code></td><td>No lock; read-only demo defaults (<code>HOUZY_ENV=demo</code>)</td><td>Dakidarts VPS preview only</td></tr></tbody></table></div>
-<p>The builder stages each edition in a temp dir, rewrites <code>config/edition.py</code>, prunes licensing for codester/demo, excludes prototype HTML and internal docs, keeps <code>assets/img</code> for the seed, scans for personal paths/secrets/ license tokens, runs <code>manage.py check</code> in the staged copy, and zips with a <code>RELEASE.txt</code>. Verify before uploading:</p>
-<pre><code class="language-bash">python scripts/build_distribution.py --edition all
-unzip -l dist/houzy-codester-1.0.0.zip | grep licensing   # expect no hits
-unzip -p dist/houzy-dakidarts-1.0.0.zip houzy/config/edition.py</code></pre>
-<p>Buyer docs (<code>documentations/</code>, its own git repo) are generated separately by <code>scripts/build_documentation.py</code> and published at https://houzy.dakidarts.com; they are excluded from app archives.</p>
-      <nav class="docs-pager"><a class="prev" href="licensing.html"><span>Previous</span>Licensing</a><a class="next" href="testing.html"><span>Next</span>Testing</a></nav>
+<p>This documentation is built for the <strong>Codester edition</strong> of Houzy.</p>
+<ul>
+<li>The archive contains the complete Django application, ready to run, rebrand and deploy.</li>
+<li>All features are enabled on install; no extra key or unlock step is required.</li>
+<li>Only the separate hosted demo environment (HOUZY_ENV=demo) is read-only; every unsafe write is refused there.</li>
+<li>Keep your own .env secrets out of version control and run collectstatic for production.</li>
+</ul>
+      <nav class="docs-pager"><a class="prev" href="deployment.html"><span>Previous</span>Deployment</a><a class="next" href="testing.html"><span>Next</span>Testing</a></nav>
     </article>
   </main>
 </div>
@@ -71,7 +71,7 @@ unzip -p dist/houzy-dakidarts-1.0.0.zip houzy/config/edition.py</code></pre>
     </div>
     <nav class="footer-col" aria-label="Manual"><span>Manual</span><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/houzy" target="_blank" rel="noopener">Buy HOUZY</a><a href="https://houzy.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a><a href="roadmap.html">Roadmap</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 HOUZY. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-houzy.dakidarts.com" target="_blank" rel="noopener">demo-houzy.dakidarts.com</a></span></div>
 </footer>
